@@ -1,26 +1,38 @@
 name: 🚀 Deploy to livewiretest-gb.great-site.net
 
 on:
-  workflow_dispatch: # Uncomment below to deploy on push instead
+  workflow_dispatch:
   push:
     branches:
       - main
 
 jobs:
   deploy:
-    name: 🎉 Deploy to livewiretest-gb.great-site.net
+    name: 🎉 Deploy to InfinityFree
     runs-on: ubuntu-latest
 
     steps:
       - name: 🚚 Get latest code
         uses: actions/checkout@v4
 
+      - name: 📦 Install PHP dependencies
+        run: composer install --no-dev --optimize-autoloader
+
+      - name: ⚡ Optimize Laravel (optional but good)
+        run: |
+          php artisan config:clear || true
+          php artisan route:clear || true
+          php artisan view:clear || true
+          php artisan config:cache || true
+          php artisan route:cache || true
+          php artisan view:cache || true
+
       - name: 📂 Sync files via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.6
         with:
-          server: ftpupload.net # Change if using another host
+          server: ftpupload.net
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: /htdocs/ # Replace with your correct path
+          server-dir: /htdocs/
           retries: 3
           retryDelay: 10
