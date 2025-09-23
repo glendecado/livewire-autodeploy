@@ -38,6 +38,12 @@ jobs:
       - name: ⚡ Build frontend (Vite/webpack/etc.)
         run: npm run build
 
+      # 🔑 Create fresh .env and generate APP_KEY
+      - name: 🔑 Setup Laravel environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
       - name: ⚡ Optimize Laravel (optional but good)
         run: |
           php artisan config:clear || true
